@@ -1,0 +1,8 @@
+packages:
+  - '.'
+
+# pnpm 11+ не запускает build-скрипты нативных пакетов без явного allow-list.
+# Без esbuild/oxide vite build падает — разрешаем их сборку.
+onlyBuiltDependencies:
+  - esbuild
+  - '@tailwindcss/oxide'

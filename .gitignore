@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+.DS_Store
+.env
+.env.local
+
+# Source artifacts for the logo / presentation (not needed in the build)
+ChatGPT Image*.png
+photo_*.jpg
+*.docx
