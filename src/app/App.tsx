@@ -20,6 +20,10 @@ const icons: Record<string, ReactNode> = {
 
 type Shot = { src: string; alt: string };
 
+function trackShowContacts() {
+  (window as unknown as { ym?: (id: number, action: string, goal: string) => void }).ym?.(110550740, 'reachGoal', 'show_contacts');
+}
+
 function SectionTitle({ title, subtitle, dark = false, accent = 'blue' }: { title: string; subtitle?: string; dark?: boolean; accent?: 'blue' | 'orange' }) {
   return (
     <div className="text-center mb-12 md:mb-16">
@@ -110,6 +114,85 @@ function Lightbox({ shots, index, onClose, setIndex }: { shots: Shot[]; index: n
   );
 }
 
+function ContactsModal({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Контактная информация"
+    >
+      <div
+        className="bg-white text-slate-800 rounded-2xl shadow-2xl max-w-md w-full p-6 md:p-8 relative"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer"
+          aria-label="Закрыть"
+        >
+          <X className="w-6 h-6" />
+        </button>
+        <h3 className="text-2xl text-blue-950 mb-1">Контакты</h3>
+        <p className="text-sm text-slate-500 mb-6">{company.name}</p>
+
+        <div className="space-y-3">
+          <a
+            href={company.phoneHref}
+            className="flex items-center gap-4 p-4 rounded-xl bg-blue-50 hover:bg-blue-100 transition-colors"
+          >
+            <div className="bg-blue-600 text-white w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+              <Phone className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Телефон</p>
+              <p className="text-lg text-blue-950 font-medium">{company.phone}</p>
+            </div>
+          </a>
+
+          <a
+            href={`mailto:${company.email}`}
+            className="flex items-center gap-4 p-4 rounded-xl bg-blue-50 hover:bg-blue-100 transition-colors"
+          >
+            <div className="bg-blue-600 text-white w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+              <Mail className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-slate-500">E-mail</p>
+              <p className="text-lg text-blue-950 font-medium break-all">{company.email}</p>
+            </div>
+          </a>
+
+          <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50">
+            <div className="bg-blue-600 text-white w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Адрес</p>
+              <p className="text-sm text-slate-700 leading-relaxed">{company.postalCode}, {company.address}</p>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-400 mt-5 text-center">
+          ИНН {company.inn} · КПП {company.kpp} · ОГРН {company.ogrn}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function CookieNotice() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -142,8 +225,30 @@ const nav = [
 export default function App() {
   const [lb, setLb] = useState<{ shots: Shot[]; index: number } | null>(null);
   const [menu, setMenu] = useState(false);
+  const [contactsVisible, setContactsVisible] = useState(false);
+  const [contactsModalOpen, setContactsModalOpen] = useState(false);
+  const [contactsTracked, setContactsTracked] = useState(false);
+
   const open = (shots: Shot[], index: number) => setLb({ shots, index });
   const galleryShots: Shot[] = gallery.map((g) => ({ src: `/images/objects/${g.n}`, alt: g.caption }));
+
+  const fireContactsGoal = () => {
+    if (!contactsTracked) {
+      trackShowContacts();
+      setContactsTracked(true);
+    }
+  };
+
+  const revealContacts = () => {
+    setContactsVisible(true);
+    fireContactsGoal();
+  };
+
+  const openContactsModal = () => {
+    setContactsVisible(true);
+    setContactsModalOpen(true);
+    fireContactsGoal();
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -157,15 +262,25 @@ export default function App() {
           <div className="hidden lg:flex items-center gap-6 text-sm">
             {nav.map(([h, t]) => <a key={h} href={h} className="hover:text-blue-200">{t}</a>)}
           </div>
-          <a href={company.phoneHref} className="hidden md:inline-flex items-center gap-2 bg-white text-blue-900 px-4 py-2 rounded-lg text-sm hover:bg-blue-50">
-            <Phone className="w-4 h-4" />{company.phone}
-          </a>
+          <button
+            type="button"
+            onClick={openContactsModal}
+            className="hidden md:inline-flex items-center gap-2 bg-white text-blue-900 px-4 py-2 rounded-lg text-sm hover:bg-blue-50 cursor-pointer"
+          >
+            <Phone className="w-4 h-4" />Связаться
+          </button>
           <button type="button" className="lg:hidden p-2" onClick={() => setMenu(!menu)} aria-label="Меню"><Menu className="w-6 h-6" /></button>
         </div>
         {menu && (
           <div className="lg:hidden border-t border-white/10 px-4 pb-4 flex flex-col gap-3 text-base">
             {nav.map(([h, t]) => <a key={h} href={h} onClick={() => setMenu(false)} className="py-1">{t}</a>)}
-            <a href={company.phoneHref} className="py-1 inline-flex items-center gap-2"><Phone className="w-4 h-4" />{company.phone}</a>
+            <button
+              type="button"
+              onClick={() => { setMenu(false); openContactsModal(); }}
+              className="py-1 inline-flex items-center gap-2 text-left cursor-pointer"
+            >
+              <Phone className="w-4 h-4" />Показать контакты
+            </button>
           </div>
         )}
       </nav>
@@ -183,9 +298,13 @@ export default function App() {
           <p className="text-2xl md:text-4xl text-white/90 mb-6">Инженерные системы</p>
           <p className="text-lg md:text-xl text-blue-100 mb-10 max-w-3xl mx-auto">{tagline}</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href={company.phoneHref} className="bg-white text-blue-900 px-8 py-4 rounded-lg hover:bg-blue-50 shadow-lg inline-flex items-center gap-2">
-              <Phone className="w-5 h-5" />{company.phone}
-            </a>
+            <button
+              type="button"
+              onClick={openContactsModal}
+              className="bg-white text-blue-900 px-8 py-4 rounded-lg hover:bg-blue-50 shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Phone className="w-5 h-5" />Связаться с нами
+            </button>
             <a href="#projects" className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white/10">Наши проекты</a>
           </div>
         </div>
@@ -302,23 +421,41 @@ export default function App() {
       <section id="contacts" className="py-16 md:py-20 px-6 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white">
         <div className="max-w-6xl mx-auto">
           <SectionTitle title="Свяжитесь с нами" dark subtitle="Рассмотрим ваш объект и подготовим предложение" />
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
-              <div className="bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"><Phone className="w-7 h-7" /></div>
-              <p className="text-blue-200 text-sm mb-2">Телефон</p>
-              <a href={company.phoneHref} className="text-xl hover:text-blue-200">{company.phone}</a>
+          {contactsVisible ? (
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
+                <div className="bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"><Phone className="w-7 h-7" /></div>
+                <p className="text-blue-200 text-sm mb-2">Телефон</p>
+                <a href={company.phoneHref} className="text-xl hover:text-blue-200">{company.phone}</a>
+              </div>
+              <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
+                <div className="bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"><Mail className="w-7 h-7" /></div>
+                <p className="text-blue-200 text-sm mb-2">E-mail</p>
+                <a href={`mailto:${company.email}`} className="text-xl hover:text-blue-200 break-all">{company.email}</a>
+              </div>
+              <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
+                <div className="bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"><MapPin className="w-7 h-7" /></div>
+                <p className="text-blue-200 text-sm mb-2">Адрес</p>
+                <p className="text-lg leading-relaxed">{company.postalCode}, {company.address}</p>
+              </div>
             </div>
-            <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
-              <div className="bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"><Mail className="w-7 h-7" /></div>
-              <p className="text-blue-200 text-sm mb-2">E-mail</p>
-              <a href={`mailto:${company.email}`} className="text-xl hover:text-blue-200 break-all">{company.email}</a>
+          ) : (
+            <div className="bg-white/10 rounded-2xl p-8 md:p-10 border border-white/20 text-center max-w-xl mx-auto">
+              <div className="flex justify-center gap-4 mb-6">
+                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center"><Phone className="w-6 h-6" /></div>
+                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center"><Mail className="w-6 h-6" /></div>
+                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center"><MapPin className="w-6 h-6" /></div>
+              </div>
+              <p className="text-blue-100 text-base md:text-lg mb-6">Телефон, электронная почта и адрес офиса</p>
+              <button
+                type="button"
+                onClick={revealContacts}
+                className="bg-white text-blue-900 px-8 py-4 rounded-lg hover:bg-blue-50 shadow-lg inline-flex items-center gap-2 font-medium cursor-pointer"
+              >
+                <Phone className="w-5 h-5" />Показать контакты
+              </button>
             </div>
-            <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
-              <div className="bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"><MapPin className="w-7 h-7" /></div>
-              <p className="text-blue-200 text-sm mb-2">Адрес</p>
-              <p className="text-lg leading-relaxed">{company.postalCode}, {company.address}</p>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -327,11 +464,25 @@ export default function App() {
           <div className="flex flex-col items-center md:items-start gap-3">
             <img src="/images/logo.webp" alt={company.name} width="480" height="287" loading="lazy" className="h-20 w-auto" />
             <p>{company.name} · ИНН {company.inn} · КПП {company.kpp} · ОГРН {company.ogrn}</p>
-            <p>Юридический адрес: {company.postalCode}, {company.address}</p>
+            {contactsVisible && <p>Юридический адрес: {company.postalCode}, {company.address}</p>}
           </div>
           <div className="space-y-2 md:text-right">
-            <p><a href={company.phoneHref} className="hover:text-white">{company.phone}</a></p>
-            <p><a href={`mailto:${company.email}`} className="hover:text-white">{company.email}</a></p>
+            {contactsVisible ? (
+              <>
+                <p><a href={company.phoneHref} className="hover:text-white">{company.phone}</a></p>
+                <p><a href={`mailto:${company.email}`} className="hover:text-white">{company.email}</a></p>
+              </>
+            ) : (
+              <p>
+                <button
+                  type="button"
+                  onClick={openContactsModal}
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition-colors cursor-pointer"
+                >
+                  <Phone className="w-4 h-4" />Показать контакты
+                </button>
+              </p>
+            )}
             <p>г. Кстово, Нижегородская область</p>
             <p><a href="/privacy/" className="underline hover:text-white">Политика конфиденциальности</a></p>
           </div>
@@ -340,6 +491,7 @@ export default function App() {
       </footer>
 
       {lb && <Lightbox shots={lb.shots} index={lb.index} onClose={() => setLb(null)} setIndex={(i) => setLb({ ...lb, index: i })} />}
+      {contactsModalOpen && <ContactsModal onClose={() => setContactsModalOpen(false)} />}
       <CookieNotice />
     </div>
   );

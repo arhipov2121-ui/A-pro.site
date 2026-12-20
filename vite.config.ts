@@ -33,7 +33,7 @@ ${about.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 <h2>Проекты 2023–2026</h2><ul>${proj(recentProjects)}</ul>
 <h2>Энергетика и теплоснабжение</h2><ul>${proj(energyProjects)}${proj(earlierProjects)}</ul>
 <h2>Контакты</h2>
-<p>Телефон: <a href="${company.phoneHref}">${esc(company.phone)}</a><br>E-mail: <a href="mailto:${company.email}">${company.email}</a><br>Адрес: ${esc(company.postalCode)}, ${esc(company.address)}<br>${esc(company.name)}, ИНН ${company.inn}, КПП ${company.kpp}, ОГРН ${company.ogrn}</p>
+<p>Контактные данные доступны по клику на сайте.<br>${esc(company.name)}, ИНН ${company.inn}, КПП ${company.kpp}, ОГРН ${company.ogrn}</p>
 <p><a href="/privacy/">Политика конфиденциальности</a></p>
 </div></div>`
   return {
