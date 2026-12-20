@@ -3,7 +3,7 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import {
-  company, tagline, about, services, recentProjects, energyProjects, earlierProjects,
+  company, tagline, about, pirDirections, services, recentProjects, energyProjects, earlierProjects,
 } from './src/app/data'
 
 function figmaAssetResolver() {
@@ -26,10 +26,12 @@ function staticSeoContent(): Plugin {
   const proj = (list: typeof recentProjects) =>
     list.map((p) => `<li><strong>${esc(p.title)}</strong> — ${esc(p.location)}, ${esc(p.year)}${p.tag ? ` (${esc(p.tag.toLowerCase())})` : ''}${p.client ? `, заказчик: ${esc(p.client)}` : ''}: ${esc(p.works.join('; '))}</li>`).join('')
   const html = `<div id="root"><div class="seo-static">
-<h1>${esc(company.name)}: строим будущее — инженерные системы</h1>
+<h1>${esc(company.name)} — ПИР и проектирование наружных и внутренних инженерных систем</h1>
 <p>${esc(tagline)}.</p>
+<h2>Проектирование (ПИР) инженерных систем — стадии П и РД по ПП № 87</h2>
+<ul>${pirDirections.map((d) => `<li><strong>${esc(d.code)} — ${esc(d.title)}</strong> (${esc(d.scope)}): ${esc(d.items.join('; '))}</li>`).join('')}</ul>
 ${about.map((t) => `<p>${esc(t)}</p>`).join('\n')}
-<h2>Услуги</h2><ul>${services.map((s) => `<li><strong>${esc(s.title)}</strong>: ${esc(s.description)}</li>`).join('')}</ul>
+<h2>СМР, пусконаладка и исполнительная документация</h2><ul>${services.map((s) => `<li><strong>${esc(s.title)}</strong>: ${esc(s.description)}</li>`).join('')}</ul>
 <h2>Проекты 2023–2026</h2><ul>${proj(recentProjects)}</ul>
 <h2>Энергетика и теплоснабжение</h2><ul>${proj(energyProjects)}${proj(earlierProjects)}</ul>
 <h2>Контакты</h2>

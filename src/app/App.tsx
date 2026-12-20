@@ -1,12 +1,12 @@
 import {
   Phone, Mail, MapPin, Zap, CheckCircle2, Calendar, Award, Flame, Factory, Settings, FileSearch,
   Droplets, Gauge, ClipboardCheck, Cable, Building2, PanelsTopLeft, Cpu, Ruler, ShieldCheck, Truck,
-  X, ChevronLeft, ChevronRight, Menu, Users, Server,
+  X, ChevronLeft, ChevronRight, Menu, Users, Server, Wind, Compass, ArrowRight,
 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  company, tagline, about, strengths, services, energyCapabilities, recentProjects,
-  energyProjects, earlierProjects, gallery, type Project,
+  company, heroBadges, pirStages, pirDirections, about, strengths, services, energyCapabilities,
+  recentProjects, energyProjects, earlierProjects, gallery, type Project,
 } from './data';
 
 const icons: Record<string, ReactNode> = {
@@ -15,7 +15,7 @@ const icons: Record<string, ReactNode> = {
   ruler: <Ruler className="w-6 h-6" />, check: <CheckCircle2 className="w-6 h-6" />, shield: <ShieldCheck className="w-6 h-6" />,
   truck: <Truck className="w-6 h-6" />, search: <FileSearch className="w-6 h-6" />, clipboard: <ClipboardCheck className="w-6 h-6" />,
   flame: <Flame className="w-6 h-6" />, droplets: <Droplets className="w-6 h-6" />, settings: <Settings className="w-6 h-6" />,
-  gauge: <Gauge className="w-6 h-6" />, server: <Server className="w-6 h-6" />,
+  gauge: <Gauge className="w-6 h-6" />, server: <Server className="w-6 h-6" />, wind: <Wind className="w-6 h-6" />,
 };
 
 type Shot = { src: string; alt: string };
@@ -215,10 +215,11 @@ function CookieNotice() {
 }
 
 const nav = [
-  ['#services', 'Услуги'],
+  ['#pir', 'ПИР'],
+  ['#services', 'СМР и услуги'],
   ['#projects', 'Проекты'],
   ['#energy', 'Энергетика'],
-  ['#gallery', 'Наши объекты'],
+  ['#gallery', 'Объекты'],
   ['#contacts', 'Контакты'],
 ];
 
@@ -286,29 +287,126 @@ export default function App() {
       </nav>
 
       {/* Главный экран */}
-      <header id="top" className="relative min-h-[620px] pt-16 flex items-center overflow-hidden">
+      <header id="top" className="relative min-h-[640px] pt-16 flex items-center overflow-hidden">
         <picture className="absolute inset-0">
           <source media="(max-width: 800px)" srcSet="/images/hero_s.webp" />
           <img src="/images/hero.webp" alt="" fetchPriority="high" className="w-full h-full object-cover" />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-900/90 to-blue-800/80" />
-        <div className="relative z-10 max-w-6xl mx-auto px-6 py-16 text-white text-center">
-          <img src="/images/logo.webp" alt={company.name} width="480" height="287" className="h-32 sm:h-44 w-auto mx-auto mb-8" />
-          <h1 className="text-5xl md:text-7xl mb-3 leading-tight">Строим будущее</h1>
-          <p className="text-2xl md:text-4xl text-white/90 mb-6">Инженерные системы</p>
-          <p className="text-lg md:text-xl text-blue-100 mb-10 max-w-3xl mx-auto">{tagline}</p>
-          <div className="flex flex-wrap justify-center gap-4">
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-14 md:py-16 text-white text-center">
+          <img src="/images/logo.webp" alt={company.name} width="480" height="287" className="h-28 sm:h-36 w-auto mx-auto mb-6" />
+          <div className="inline-flex items-center gap-2 mb-5 bg-white/15 border border-white/25 text-blue-100 text-xs sm:text-sm px-4 py-1.5 rounded-full">
+            <Compass className="w-4 h-4 shrink-0" />
+            <span>Полный цикл: ПИР → СМР → ИД и ввод в эксплуатацию</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl mb-4 leading-tight">
+            Проектирование (ПИР) инженерных систем
+          </h1>
+          <p className="text-lg sm:text-xl md:text-2xl text-blue-100 mb-6 max-w-4xl mx-auto">
+            Наружные и внутренние инженерные сети — стадии П и РД по ПП № 87, прохождение экспертизы, авторский надзор и реализация под ключ
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-9 max-w-4xl mx-auto">
+            {heroBadges.map((b) => (
+              <a
+                key={b}
+                href="#pir"
+                className="bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm px-3.5 py-1.5 rounded-lg transition-colors"
+              >
+                {b}
+              </a>
+            ))}
+          </div>
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={openContactsModal}
-              className="bg-white text-blue-900 px-8 py-4 rounded-lg hover:bg-blue-50 shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              className="bg-white text-blue-900 px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg hover:bg-blue-50 shadow-lg inline-flex items-center gap-2 cursor-pointer font-medium"
             >
               <Phone className="w-5 h-5" />Связаться с нами
             </button>
-            <a href="#projects" className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white/10">Наши проекты</a>
+            <a href="#pir" className="border-2 border-white text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg hover:bg-white/10 inline-flex items-center gap-2">
+              Разделы ПИР <ArrowRight className="w-4 h-4" />
+            </a>
+            <a href="#projects" className="border border-white/50 text-blue-100 px-6 sm:px-7 py-3.5 sm:py-4 rounded-lg hover:bg-white/10">
+              Наши проекты
+            </a>
           </div>
         </div>
       </header>
+
+      {/* ПИР инженерных систем */}
+      <section id="pir" className="py-16 md:py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 mb-4 bg-blue-100 text-blue-800 px-5 py-2 rounded-full text-sm font-medium">
+              <Ruler className="w-4 h-4" /><span>Ключевое направление — ПИР</span>
+            </div>
+          </div>
+          <SectionTitle
+            title="Проектирование наружных и внутренних инженерных систем"
+            subtitle="Разрабатываем проектную (П) и рабочую документацию (РД) по ПП № 87, сопровождаем экспертизу и согласования, ведём авторский надзор"
+          />
+
+          {/* Этапы ПИР -> СМР -> ИД */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 md:mb-12">
+            {pirStages.map((st) => (
+              <div key={st.step} className="bg-slate-50 border border-slate-200/80 rounded-xl p-5">
+                <span className="inline-block text-xs font-semibold tracking-wider text-blue-700 bg-blue-100 px-2.5 py-1 rounded-md mb-3">
+                  ЭТАП {st.step}
+                </span>
+                <h3 className="text-lg text-slate-900 mb-1.5">{st.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{st.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Направления ПИР */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pirDirections.map((d) => (
+              <article key={d.code} className="bg-slate-50/70 rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="bg-blue-600 text-white w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                    {icons[d.icon]}
+                  </div>
+                  <span className="text-xs sm:text-sm font-semibold text-blue-800 bg-blue-100 px-3 py-1 rounded-full">
+                    {d.code}
+                  </span>
+                </div>
+                <h3 className="text-xl text-slate-900 mb-1 leading-snug">{d.title}</h3>
+                <p className="text-xs uppercase tracking-wide text-slate-500 mb-4">{d.scope}</p>
+                <ul className="space-y-2.5 flex-1">
+                  {d.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-slate-700 leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 text-blue-600 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+
+            {/* Карточка комплексного цикла */}
+            <article className="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide bg-white/15 px-3 py-1 rounded-full mb-4">
+                  <ClipboardCheck className="w-4 h-4" /><span>Комплексный подход</span>
+                </div>
+                <h3 className="text-2xl mb-3 leading-snug">ПИР и реализация под ключ</h3>
+                <p className="text-blue-100 text-sm leading-relaxed mb-5">
+                  Проектируем так, чтобы объект можно было построить и сдать без переделок. Берём на себя либо отдельные разделы ПИР, либо весь цикл — от обследования и проекта до СМР, пусконаладки и сдачи ИД.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={openContactsModal}
+                className="w-full bg-white text-blue-900 px-5 py-3.5 rounded-xl hover:bg-blue-50 font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              >
+                <Phone className="w-4 h-4" />Обсудить задачу по ПИР
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
 
       {/* О компании */}
       <section id="about" className="py-16 md:py-20 px-6 bg-gradient-to-br from-slate-50 to-white">
@@ -339,10 +437,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* Услуги */}
+      {/* Реализация под ключ: СМР, ПНР и ИД */}
       <section id="services" className="py-16 md:py-20 px-6 bg-gradient-to-br from-blue-900 to-blue-800 text-white">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle title="Наши услуги" dark subtitle="От проекта до пусконаладки и исполнительной документации" />
+          <SectionTitle
+            title="СМР, пусконаладка и ИД"
+            dark
+            subtitle="Реализуем собственные и сторонние проекты под ключ — от ПИР и поставки оборудования до монтажа и сдачи исполнительной документации"
+          />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {services.map((s) => (
               <div key={s.title} className="bg-white/10 rounded-xl p-5 border border-white/20 hover:bg-white/20 transition-colors">
@@ -358,7 +460,7 @@ export default function App() {
       {/* Проекты 2023–2026 */}
       <section id="projects" className="py-16 md:py-20 px-6 bg-gradient-to-br from-slate-50 to-white">
         <div className="max-w-7xl mx-auto">
-          <SectionTitle title="Проекты 2023–2026" subtitle="Объекты, на которых работала наша команда" />
+          <SectionTitle title="Проекты 2023–2026" subtitle="Выполненные проектные и строительно-монтажные работы" />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {recentProjects.filter((p) => p.photos?.length).map((p) => <ProjectCard key={p.title} p={p} onOpen={open} />)}
           </div>
@@ -376,7 +478,7 @@ export default function App() {
               <Flame className="w-5 h-5" /><span>Направление «Арсенал Тепло»</span>
             </div>
           </div>
-          <SectionTitle title="Энергетика и теплоснабжение" accent="orange" subtitle="Энергоцентры, котельные и инженерные сети предприятий — от обследования до ввода в эксплуатацию" />
+          <SectionTitle title="Энергетика, котельные и теплоснабжение" accent="orange" subtitle="ПИР и строительство энергоцентров, котельных, газовых, тепловых и паровых сетей — от обследования до ввода в эксплуатацию" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {energyCapabilities.map((c) => (
               <div key={c.title} className="bg-white rounded-xl p-5 shadow-lg border border-slate-100">
@@ -420,7 +522,7 @@ export default function App() {
       {/* Контакты */}
       <section id="contacts" className="py-16 md:py-20 px-6 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle title="Свяжитесь с нами" dark subtitle="Рассмотрим ваш объект и подготовим предложение" />
+          <SectionTitle title="Свяжитесь с нами" dark subtitle="Рассмотрим ТЗ или объект и подготовим предложение на ПИР или реализацию под ключ" />
           {contactsVisible ? (
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center">
