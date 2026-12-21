@@ -58,7 +58,7 @@ function SectionHeading({ title, subtitle }: { title: string; subtitle?: string 
 
 function CapabilitiesGrid({ items }: { items: Capability[] }) {
   return (
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+    <div className={items.length === 4 ? "grid md:grid-cols-2 gap-x-8 gap-y-8" : "grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8"}>
       {items.map((cap) => (
         <div key={cap.title} className="border-t border-slate-200 pt-5">
           {cap.code && (
@@ -524,7 +524,7 @@ export default function App() {
                 </h1>
                 <p className="text-base md:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
                   Наружные и внутренние инженерные сети — проектирование (ПИР), монтаж (СМР), поставка оборудования,
-                  пусконаладочные работы и программирование АСУ ТП.
+                  пусконаладочные работы, программирование АСУ ТП и техническая поддержка.
                 </p>
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-sm md:text-base">
                   <a
@@ -852,8 +852,8 @@ export default function App() {
               <section className="py-12 md:py-16 px-4 md:px-6">
                 <div className="max-w-6xl mx-auto">
                   <SectionHeading
-                    title="Пусконаладка, АСУ ТП и программирование"
-                    subtitle="Выполняем ПНР электрооборудования и инженерных систем, программируем контроллеры ПЛК, разрабатываем SCADA-системы и диспетчеризацию."
+                    title="Пусконаладка, АСУ ТП, программирование и техподдержка"
+                    subtitle="Выполняем ПНР электрооборудования и инженерных систем, программируем контроллеры ПЛК и SCADA, а также ведём техническую поддержку и обслуживание действующих ГПУ и энергообъектов."
                   />
                   <CapabilitiesGrid items={pnrCapabilities} />
                 </div>
@@ -862,8 +862,8 @@ export default function App() {
               <section className="py-12 md:py-16 px-4 md:px-6 bg-slate-50/70 border-t border-slate-200">
                 <div className="max-w-6xl mx-auto">
                   <SectionHeading
-                    title="Опыт ПНР и автоматизации"
-                    subtitle="Примеры реализованных систем автоматизации, программирования ПЛК/SCADA и пусконаладочных работ."
+                    title="Опыт ПНР, автоматизации и технической поддержки"
+                    subtitle="Примеры реализованных систем автоматизации, программирования ПЛК/SCADA, пусконаладочных работ и сопровождения действующих энергоустановок."
                   />
                   <div className="grid md:grid-cols-2 gap-6">
                     {pnrProjects.map((p) => (
